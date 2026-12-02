@@ -1,0 +1,6 @@
+{
+  "_説明": "Microsoft Store の識別用の値。Partner Center でアプリの名前を予約したあと、「製品 ID」（Product identity）の画面に出る値を入れる。秘密の値ではない。",
+  "identityName": "（ここに Package/Identity/Name）",
+  "publisher": "（ここに Package/Identity/Publisher）",
+  "publisherDisplayName": "（ここに Package/Properties/PublisherDisplayName）"
+}

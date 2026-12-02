@@ -70,6 +70,7 @@ npm install
 | `npm run dev:web` / `npm run dev:web:test` | 同じ画面をブラウザで開く（http://127.0.0.1:8790/、開発者ツールで調べたいとき用） |
 | `npm run update-vulndb` | 同梱する脆弱性データ（`data/vulndb.json`）を最新にする。**配布前に実行** |
 | `npm run dist` | 配布用の exe を `dist/` に作る |
+| `npm run dist:store` | Microsoft Store に出す形（.appx）を `dist-store/` に作る。手順と掲載する内容は [docs/STORE.md](docs/STORE.md) |
 | `npm run make-certs` | テスト用の証明書と鍵（`dummy/certs`）を作り直す（普段は自動で作られるので不要） |
 | `npm run make-icon` | アイコン（`build/icon.png`）を作り直す |
 

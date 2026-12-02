@@ -23,8 +23,11 @@
     "test": "node --test \"test/*.test.js\"",
     "predist": "node scripts/make-test-certs.js",
     "dist": "electron-builder --win portable",
+    "predist:store": "node scripts/make-test-certs.js",
+    "dist:store": "node scripts/build-store.js",
     "make-icon": "electron scripts/make-icon.js",
-    "make-certs": "node scripts/make-test-certs.js --force"
+    "make-certs": "node scripts/make-test-certs.js --force",
+    "make-store-assets": "electron scripts/make-store-assets.js"
   },
   "build": {
     "appId": "jp.vuln-checker.app",
@@ -48,7 +51,16 @@
     "portable": {
       "artifactName": "vuln-checker-${version}.exe"
     },
-    "icon": "build/icon.png"
+    "icon": "build/icon.png",
+    "appx": {
+      "applicationId": "VulnChecker",
+      "displayName": "脆弱性チェッカー",
+      "backgroundColor": "transparent",
+      "languages": [
+        "ja-JP"
+      ],
+      "showNameOnTiles": false
+    }
   },
   "devDependencies": {
     "electron": "^45.4.1",
