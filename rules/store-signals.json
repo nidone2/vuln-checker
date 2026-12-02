@@ -1,0 +1,81 @@
+{
+  "_説明": [
+    "ストア・ログイン画面調査で使う、CAPTCHA と WAF / CDN の見分け方です。後から追加できます。",
+    "where と contains / regex の書き方は vpn-fingerprints.json と同じです（1つでも当たれば『見つかった』）。",
+    "CAPTCHA＝人間かどうかを確かめる仕組み。WAF＝不正なアクセスを止める門番。CDN＝配信の中継サービス。"
+  ],
+  "captcha": [
+    {
+      "name": "reCAPTCHA（Google）",
+      "signals": [
+        { "where": "body", "contains": "google.com/recaptcha" },
+        { "where": "body", "contains": "recaptcha.net/recaptcha" },
+        { "where": "body", "contains": "g-recaptcha" },
+        { "where": "body", "contains": "grecaptcha" }
+      ]
+    },
+    {
+      "name": "hCaptcha",
+      "signals": [
+        { "where": "body", "contains": "hcaptcha.com/1/api.js" },
+        { "where": "body", "contains": "h-captcha" }
+      ]
+    },
+    {
+      "name": "Cloudflare Turnstile",
+      "signals": [
+        { "where": "body", "contains": "challenges.cloudflare.com/turnstile" },
+        { "where": "body", "contains": "cf-turnstile" }
+      ]
+    }
+  ],
+  "wafCdn": [
+    {
+      "name": "Cloudflare",
+      "signals": [
+        { "where": "header:cf-ray", "regex": "." },
+        { "where": "header:server", "contains": "cloudflare" }
+      ]
+    },
+    {
+      "name": "Akamai",
+      "signals": [
+        { "where": "header:server", "contains": "AkamaiGHost" },
+        { "where": "header:x-akamai-transformed", "regex": "." }
+      ]
+    },
+    {
+      "name": "Amazon CloudFront",
+      "signals": [
+        { "where": "header:x-amz-cf-id", "regex": "." },
+        { "where": "header:via", "contains": "cloudfront" }
+      ]
+    },
+    {
+      "name": "Fastly",
+      "signals": [
+        { "where": "header:x-served-by", "contains": "cache-" },
+        { "where": "header:x-fastly-request-id", "regex": "." }
+      ]
+    },
+    {
+      "name": "Imperva（Incapsula）",
+      "signals": [
+        { "where": "header:x-iinfo", "regex": "." },
+        { "where": "cookie", "contains": "incap_ses" }
+      ]
+    },
+    {
+      "name": "Sucuri",
+      "signals": [
+        { "where": "header:x-sucuri-id", "regex": "." }
+      ]
+    },
+    {
+      "name": "Azure Front Door",
+      "signals": [
+        { "where": "header:x-azure-ref", "regex": "." }
+      ]
+    }
+  ]
+}

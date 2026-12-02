@@ -1,0 +1,8 @@
+node_modules/
+# exe の出力先
+dist/
+# 開発用ブラウザ版が保存する、更新した脆弱性データ
+.userdata/
+
+# テスト用の証明書と鍵（npm start / npm test などの前に、このパソコンで自動で作る）
+dummy/certs/

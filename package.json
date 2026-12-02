@@ -1,0 +1,61 @@
+{
+  "name": "vuln-checker",
+  "productName": "脆弱性チェッカー",
+  "version": "2.0.0",
+  "description": "中小企業向け：会社のシステム（VPN・リモートデスクトップなど）の弱点（脆弱性）を洗い出して、することを示す無料の点検ツール",
+  "main": "src/main/main.js",
+  "private": true,
+  "license": "MIT",
+  "author": "vuln-checker",
+  "scripts": {
+    "prestart": "node scripts/make-test-certs.js",
+    "start": "electron .",
+    "prestart:test": "node scripts/make-test-certs.js",
+    "start:test": "electron . --test-mode",
+    "predev:web": "node scripts/make-test-certs.js",
+    "dev:web": "node scripts/dev-web.js",
+    "predev:web:test": "node scripts/make-test-certs.js",
+    "dev:web:test": "node scripts/dev-web.js --test-mode",
+    "predummy": "node scripts/make-test-certs.js",
+    "dummy": "node dummy/dummy-servers.js",
+    "update-vulndb": "node scripts/build-vulndb.js",
+    "pretest": "node scripts/make-test-certs.js",
+    "test": "node --test \"test/*.test.js\"",
+    "predist": "node scripts/make-test-certs.js",
+    "dist": "electron-builder --win portable",
+    "make-icon": "electron scripts/make-icon.js",
+    "make-certs": "node scripts/make-test-certs.js --force"
+  },
+  "build": {
+    "appId": "jp.vuln-checker.app",
+    "productName": "脆弱性チェッカー",
+    "files": [
+      "src/**/*",
+      "rules/**/*",
+      "data/**/*",
+      "practice/*.js",
+      "dummy/certs/*",
+      "package.json",
+      "build/icon.png"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "vuln-checker-${version}.exe"
+    },
+    "icon": "build/icon.png"
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0",
+    "node-forge": "^1.4.4"
+  },
+  "dependencies": {
+    "tldts": "^7.6.4"
+  }
+}

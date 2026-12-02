@@ -1,0 +1,22 @@
+{
+  "_説明": "テスト専用の架空の脆弱性データです（CVE番号は実在しません）。本番は data/vulndb.json を使います。",
+  "builtAt": "2026-11-24T00:00:00.000Z",
+  "kevCatalogVersion": "test",
+  "kevCount": 5,
+  "cves": {
+    "CVE-TEST-0001": { "name": "テスト：SMA の脆弱性", "vendor": "SonicWall", "product": "SMA100", "added": "2026-01-10", "ransomware": true },
+    "CVE-TEST-0002": { "name": "テスト：FortiOS の脆弱性", "vendor": "Fortinet", "product": "FortiOS", "added": "2026-02-01", "ransomware": false },
+    "CVE-TEST-0003": { "name": "テスト：Exim の脆弱性", "vendor": "Exim", "product": "Exim", "added": "2025-05-01", "ransomware": false },
+    "CVE-TEST-0004": { "name": "テスト：Ivanti の脆弱性", "vendor": "Ivanti", "product": "Connect Secure", "added": "2026-03-01", "ransomware": true },
+    "CVE-2024-21887": { "name": "テスト：公開データが指摘する脆弱性", "vendor": "Ivanti", "product": "Connect Secure", "added": "2024-01-10", "ransomware": true }
+  },
+  "products": {
+    "sonicwall:sma_100_firmware": [{ "cve": "CVE-TEST-0001", "s": "10.0.0.0", "e": "10.2.0.5-d-29sv", "ex": 1 }],
+    "fortinet:fortios": [
+      { "cve": "CVE-TEST-0002", "s": "7.0.0", "e": "7.0.14", "ex": 1 },
+      { "cve": "CVE-TEST-0002", "s": "7.2.0", "e": "7.2.7", "ex": 1 }
+    ],
+    "exim:exim": [{ "cve": "CVE-TEST-0003", "s": "4.87", "e": "4.91" }],
+    "ivanti:connect_secure": [{ "cve": "CVE-TEST-0004", "v": "22.7r2.3" }]
+  }
+}
